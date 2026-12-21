@@ -15,6 +15,17 @@ void show_arr(std::vector<bool> arr)
 
 namespace ICS
 {
+    void quick_test()
+    {
+        Bit A = {1, 0, 0, 1};
+        Bit B = {1, 0, 1, 0, 1, 1};
+
+        auto [a, b] = return_resized_bits(A, B);
+
+        show_arr(a);
+        show_arr(b);
+    }
+
     void test_logic_gates()
     {
         constexpr bool A = false;
@@ -78,6 +89,55 @@ namespace ICS
         std::cout << "NIMPLY (" << A << ", " << B << ") = " << ICS::NIMPLY(A, B) << std::endl;
         std::cout << "NIMPLY (" << B << ", " << A << ") = " << ICS::NIMPLY(B, A) << std::endl;
         std::cout << "NIMPLY (" << B << ", " << B << ") = " << ICS::NIMPLY(B, B) << std::endl;
+    }
+
+    void test_logic_gates_bit()
+    {
+        Bit a = {1, 0, 0, 1};
+        Bit b = {1, 0, 1, 0, 1, 1};
+
+        show_arr(a);
+        show_arr(b);
+
+        std::cout << "\n--------------------" << std::endl;
+        std::cout << "BUFFER: " << std::endl;
+        show_arr(ICS::BUFFER(b));
+
+        std::cout << "\n--------------------" << std::endl;
+        std::cout << "NOT: " << std::endl;
+        show_arr(ICS::NOT(b));
+
+        std::cout << "\n--------------------" << std::endl;
+        std::cout << "AND: " << std::endl;
+        show_arr(ICS::AND(a, b));
+
+        std::cout << "\n--------------------" << std::endl;
+        std::cout << "OR: " << std::endl;
+        show_arr(ICS::OR(a, b));
+
+        std::cout << "\n--------------------" << std::endl;
+        std::cout << "NAND: " << std::endl;
+        show_arr(ICS::NAND(a, b));
+
+        std::cout << "\n--------------------" << std::endl;
+        std::cout << "NOR: " << std::endl;
+        show_arr(ICS::NOR(a, b));
+
+        std::cout << "\n--------------------" << std::endl;
+        std::cout << "XOR: " << std::endl;
+        show_arr(ICS::XOR(a, b));
+
+        std::cout << "\n--------------------" << std::endl;
+        std::cout << "XNOR: " << std::endl;
+        show_arr(ICS::XNOR(a, b));
+
+        std::cout << "\n--------------------" << std::endl;
+        std::cout << "IMPLY: " << std::endl;
+        show_arr(ICS::IMPLY(a, b));
+
+        std::cout << "\n--------------------" << std::endl;
+        std::cout << "NIMPLY: " << std::endl;
+        show_arr(ICS::NIMPLY(a, b));
     }
 
     void test_xor_swap()

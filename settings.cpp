@@ -12,14 +12,32 @@ namespace ICS
         {
             std::cout << "\n--------------------" << std::endl;
             std::cout << argv[0] << " without any flag runs program" << std::endl;
-            std::cout << argv[0] << " --test_logic_gates | run tests for basic logic gates" << std::endl;
-            std::cout << argv[0] << " --test_xor_swap    | run tests for xor swap" << std::endl;
+            std::cout << argv[0] << " --quick_test                 | it's hard to tell what is the reason" << std::endl;
+            std::cout << argv[0] << " --test_logic_gates           | run tests for basic logic gates" << std::endl;
+            std::cout << argv[0] << " --test_logic_gates_bit       | run tests for basic logic gates but whole bits"
+                      << std::endl;
+            std::cout << argv[0] << " --test_xor_swap              | run tests for xor swap" << std::endl;
+            std::cout << argv[0]
+                      << " --test_binary_convertion     | run tests for convertion beetween decimal and binary"
+                      << std::endl;
+
+            return 1;
+        }
+        else if (argc > 1 && std::string(argv[1]) == "--quick_test")
+        {
+            ICS::quick_test();
 
             return 1;
         }
         else if (argc > 1 && std::string(argv[1]) == "--test_logic_gates")
         {
             ICS::test_logic_gates();
+
+            return 1;
+        }
+        else if (argc > 1 && std::string(argv[1]) == "--test_logic_gates_bit")
+        {
+            ICS::test_logic_gates_bit();
 
             return 1;
         }
@@ -34,6 +52,13 @@ namespace ICS
             ICS::test_binary_convertion();
 
             return 1;
+        }
+        else
+        {
+            std::cout << "Invalid argument: " << argv[1] << std::endl;
+            std::cout << "Running normal instance..." << std::endl;
+
+            return 0;
         }
 
         return 0;
@@ -79,4 +104,17 @@ namespace ICS
         return std::stoi(val);
     }
 
+    Bit resize_Bit_to_bigger(Bit n, size_t len)
+    {
+        Bit temp(len, 0);
+        std::copy(n.begin(), n.end(), temp.end() - n.size());
+        return temp;
+    }
+
+    std::tuple<Bit, Bit> return_resized_bits(const Bit& A, const Bit& B)
+    {
+        size_t max_len = std::max(A.size(), B.size());
+
+        return {resize_Bit_to_bigger(A, max_len), resize_Bit_to_bigger(B, max_len)};
+    }
 } // namespace ICS
