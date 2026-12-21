@@ -1,26 +1,15 @@
-#include "logic_gates.h"
-#include "test.h"
-#include <string>
-
 #include "clock.h"
+#include "settings.h"
 
 int main(int argc, char** argv)
 {
-    if (argc > 1 && std::string(argv[1]) == "--test")
-    {
-        test();
-    }
+    if (int res = ICS::arg(argc, argv))
+        if (res != 0)
+            return res;
 
-    ICS::Clock ics_clock(1);
+    ICS::Clock ics_clock(100);
 
     ics_clock.clock_info();
-
-    int cycles{};
-
-    while (++cycles)
-    {
-        ics_clock.run_clock_cycle();
-    }
 
     return 0;
 }

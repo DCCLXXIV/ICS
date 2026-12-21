@@ -20,7 +20,7 @@ namespace ICS
 
     void Clock::clock_info()
     {
-        std::cout << "----------------------" << std::endl;
+        std::cout << "--------------------" << std::endl;
         std::cout << "Clock set to: " << clock << "ms" << std::endl;
         std::cout << "Frequency is: " << get_freq(clock) << "Hz" << std::endl;
         std::cout << "Total cycles: " << total_clock_cycles << std::endl;

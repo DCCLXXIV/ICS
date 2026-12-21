@@ -2,23 +2,23 @@
 
 namespace ICS
 {
-    bool BUFFER(bool A);
+    bool BUFFER(const bool& A);
 
-    bool NOT(bool A);
+    bool NOT(const bool& A);
 
-    bool AND(bool A, bool B);
+    bool AND(const bool& A, const bool& B);
 
-    bool OR(bool A, bool B);
+    bool OR(const bool& A, const bool& B);
 
-    bool NAND(bool A, bool B);
+    bool NAND(const bool& A, const bool& B);
 
-    bool NOR(bool A, bool B);
+    bool NOR(const bool& A, const bool& B);
 
-    bool XOR(bool A, bool B);
+    bool XOR(const bool& A, const bool& B);
 
-    bool XNOR(bool A, bool B);
+    bool XNOR(const bool& A, const bool& B);
 
-    bool IMPLY(bool A, bool B);
+    bool IMPLY(const bool& A, const bool& B);
 
-    bool NIMPLY(bool A, bool B);
+    bool NIMPLY(const bool& A, const bool& B);
 } // namespace ICS
