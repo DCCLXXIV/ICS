@@ -3,14 +3,14 @@
 #include "logic_gates.h"
 #include "settings.h"
 
-void show_arr(ICS::bit_4 arr)
+void show_arr(std::vector<bool> arr)
 {
     std::cout << "[ ";
-    for (auto i : arr)
+    for (size_t i = 0; i < arr.size(); i++)
     {
-        std::cout << i << " ";
+        std::cout << arr[i] << " ";
     }
-    std::cout << " ]" << std::endl;
+    std::cout << "]" << std::endl;
 }
 
 namespace ICS
@@ -84,13 +84,13 @@ namespace ICS
     {
         std::cout << "\nCase 1:" << std::endl;
 
-        bit_4 a{1, 0, 1, 1};
-        bit_4 b{0, 1, 1, 0};
+        Bit a{1, 0, 1, 1};
+        Bit b{0, 1, 1, 0};
 
         show_arr(a);
         show_arr(b);
 
-        bit_4 result{};
+        Bit result{};
         std::cout << "\n--------------------" << std::endl;
 
         for (int i = 3; i >= 0; i--)
@@ -119,6 +119,37 @@ namespace ICS
 
         std::cout << "After XOR" << std::endl;
         show_arr(result);
+    }
+
+    void test_binary_convertion()
+    {
+        int a = 11;
+
+        Bit a_bit = dec_to_bin(a);
+
+        show_arr(a_bit);
+
+        int a_bit_conv = bin_to_dec(a_bit);
+
+        std::cout << "\n--------------------" << std::endl;
+
+        std::cout << "Converted value: " << a_bit_conv;
+
+        std::cout << "\n--------------------" << std::endl;
+
+        int b = 531;
+
+        Bit b_bit = dec_to_bin(b);
+
+        show_arr(b_bit);
+
+        int b_bit_conv = bin_to_dec(b_bit);
+
+        std::cout << "\n--------------------" << std::endl;
+
+        std::cout << "Converted value: " << b_bit_conv;
+
+        std::cout << "\n--------------------" << std::endl;
     }
 
 } // namespace ICS
