@@ -14,12 +14,12 @@ namespace ICS
 
     bool AND(bool A, bool B)
     {
-        return A && B;
+        return A & B;
     }
 
     bool OR(bool A, bool B)
     {
-        return A || B;
+        return A | B;
     }
 
     bool NAND(bool A, bool B)

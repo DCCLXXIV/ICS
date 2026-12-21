@@ -1,7 +1,7 @@
 CXX := clang++
 
 TARGET := main
-SRC := main.cpp logic_gates.cpp test.cpp 
+SRC := main.cpp clock.cpp logic_gates.cpp test.cpp 
 
 CXXFLAGS := -std=c++17 -Wall -Wextra
 LDFLAGS := 
